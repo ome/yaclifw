@@ -65,11 +65,13 @@ class Stop(Exception):
 
 class Command(object):
     """
-    Base type. At the moment just a marker class which
-    signifies that a subclass is a CLI command. Subclasses
-    should register themselves with the parser during
-    instantiation. Note: Command.__call__ implementations
-    are responsible for calling cleanup()
+    Base class for CLI subcommands. Subclasses register their arguments
+    with the parser during instantiation.
+
+    Command does not provide a cleanup() hook. Subclasses that acquire
+    resources should release them using a context manager or try/finally.
+    The optional callback on the parsed arguments runs only after the
+    command returns normally.
     """
 
     NAME = "abstract"
